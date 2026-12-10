@@ -18,13 +18,13 @@ export default function Layout() {
   const { session } = useAuth();
   return (
     <div className="mx-auto min-h-dvh max-w-[480px] pb-24">
-      <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-bd bg-bg px-5">
+      <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-white/10 bg-bg/50 px-5 backdrop-blur-xl">
         <Link to="/" className="flex items-center gap-2.5"><Mark /><span className="gt font-semibold tracking-[.16em]">AURUM</span></Link>
         {!session && <Link to="/connexion" className="py-3 text-sm">Connexion</Link>}
       </header>
       <main className="px-5 pt-6"><Outlet /></main>
       {session && (
-        <nav className="fixed inset-x-0 bottom-0 mx-auto flex max-w-[480px] border-t border-bd bg-bg pb-[env(safe-area-inset-bottom)]">
+        <nav className="fixed inset-x-0 bottom-0 mx-auto flex max-w-[480px] border-t border-white/10 bg-bg/50 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
           {items.map(([to, label, Icon]) => (
             <NavLink key={to} to={to} end={to === "/"}
               className={({ isActive }) => `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 border-t-2 text-[11px] ${isActive ? "border-au text-tx" : "border-transparent text-mu"}`}>

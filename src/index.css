@@ -26,3 +26,23 @@ body { margin: 0; background: var(--color-bg); color: var(--color-tx); font-fami
 .k { font-size:12px; color:var(--color-mu); }
 .sec { margin-top:24px; font-size:13px; font-weight:500; letter-spacing:.06em; color:var(--color-mu); }
 .row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--color-bd); }
+
+/* ===== Style verre (glassmorphism) ===== */
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background: radial-gradient(60% 38% at 12% 6%, rgba(214,181,104,.24), transparent 70%),
+              radial-gradient(55% 40% at 92% 32%, rgba(8,127,99,.30), transparent 70%),
+              radial-gradient(65% 45% at 25% 100%, rgba(8,127,99,.20), transparent 70%);
+  animation: orbs 26s ease-in-out infinite alternate; }
+@keyframes orbs { to { transform: translate3d(0,-2%,0) scale(1.1); } }
+.card, .ambient { background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.12); border-radius:14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 10px 32px rgba(0,0,0,.38);
+  animation: hue 10s ease-in-out infinite; }
+@keyframes hue { 0%,100% { border-color: rgba(214,181,104,.38); } 50% { border-color: rgba(8,127,99,.55); } }
+.inp { background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius:12px; }
+.btn { border:1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius:12px; }
+.btn-p { border:0; background: linear-gradient(135deg,#9c7a34,#F3DFA2 45%,#D6B568 60%,#a98736); box-shadow: 0 6px 22px rgba(214,181,104,.28); }
+.row { border-top-color: rgba(255,255,255,.08); }
+@supports not (backdrop-filter: blur(1px)) { .card, .ambient { background: var(--color-sf); } }
+@media (prefers-reduced-motion: reduce) { body::before, .card, .ambient { animation: none; } }
